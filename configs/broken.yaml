@@ -1,0 +1,29 @@
+# broken.yaml: a deliberately invalid config, used to demo `validate`.
+# Every numbered comment marks a mistake confman should report.
+
+users:
+  - name: Alice              # 1: upper-case letters are not allowed
+    shell: bin/bash          # 2: shell must be an absolute path
+  - name: bob
+     groups: sudo            # 3: bad indentation (5 spaces, expected 4)
+  - name: bob                # 4: duplicate user
+
+env:
+  - key: 1APP                # 5: variable names cannot start with a digit
+    value: production
+  - key: DEBUG               # 6: no value given
+
+packages:
+  - name: curl
+    version: 8.0             # 7: unknown field
+
+files:
+  - path: etc/motd           # 8: path must be absolute
+    content: "Welcome
+  - path: /etc/issue         # 9 (line above): unterminated quote
+    content: "hi"
+    line: "hello"            # 10: both content and line
+    mode: 999                # 11: not an octal mode
+
+firewall:                    # 12: unknown section
+  - port: 22

@@ -1,0 +1,9 @@
+# Run output
+logs/*
+!logs/.gitkeep
+
+# Personal files, not part of the project
+confman-project.zip
+confman-complete-guide.pdf
+PRESENTATION_GUIDE.md
+project-report.docx

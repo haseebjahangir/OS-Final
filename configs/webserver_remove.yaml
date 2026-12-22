@@ -1,0 +1,12 @@
+# webserver_remove.yaml: undo configs/webserver.yaml using 'state: absent'.
+# Usage: sudo ./confman.sh apply configs/webserver_remove.yaml
+
+files:
+  - path: /etc/nginx/conf.d/confman.conf
+    state: absent
+
+packages:
+  - name: nginx
+    state: absent
+  - name: nginx-common
+    state: absent

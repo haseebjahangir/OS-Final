@@ -1,0 +1,29 @@
+# webserver.yaml: example of the 'services' section and 'watch'.
+#
+# Installs nginx, writes a web page and a small nginx setting, and keeps
+# nginx running and enabled at boot. Because the service watches the
+# setting file, editing 'server_tokens' below and running apply again
+# restarts nginx automatically.
+#
+# Needs systemd (normal Ubuntu; in WSL see HOW_TO_RUN.md) and port 80 free.
+# Open http://localhost afterwards to see the page.
+# Undo with: sudo ./confman.sh apply configs/webserver_remove.yaml
+
+packages:
+  - name: nginx
+
+files:
+  - path: /var/www/html/index.html
+    content: "<!DOCTYPE html>\n<h1>Hello from confman</h1>\n<p>This page is managed by configuration.</p>"
+    mode: 644
+    owner: root
+  - path: /etc/nginx/conf.d/confman.conf
+    content: "# managed by confman\nserver_tokens off;"
+    mode: 644
+    owner: root
+
+services:
+  - name: nginx
+    running: yes
+    enabled: yes
+    watch: /etc/nginx/conf.d/confman.conf

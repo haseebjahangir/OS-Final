@@ -1,0 +1,29 @@
+# test_integration.yaml: used only by tests/integration_ubuntu.sh.
+# Everything here uses a "cmtest" / "CONFMAN_TEST" name or lives under
+# /tmp/confman-it, and the test removes it all again at the end.
+
+users:
+  - name: cmtest_ann
+    shell: /bin/bash
+    groups: cmtest_grp
+  - name: cmtest_ben
+    shell: /bin/sh
+
+packages:
+  - name: sl
+
+env:
+  - key: CONFMAN_TEST_A
+    value: hello
+  - key: CONFMAN_TEST_B
+    value: "two words"
+
+files:
+  - path: /tmp/confman-it/motd
+    content: "Integration test\nmanaged by confman"
+    mode: 600
+    owner: root
+  - path: /tmp/confman-it/app.conf
+    line: "max_connections=100"
+    mode: 640
+    owner: root:cmtest_grp

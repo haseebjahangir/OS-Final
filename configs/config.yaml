@@ -1,0 +1,33 @@
+# config.yaml: desired system state for confman (the demo config).
+#
+# Safe to run on your own Ubuntu: it adds two demo users and a 'developers'
+# group, three small packages, two lines in /etc/environment, /etc/motd and
+# a demo file under /etc/confman-demo/. Undo it with: sudo demo/cleanup.sh
+
+users:
+  - name: alice
+    shell: /bin/bash
+    groups: developers
+  - name: bob
+    shell: /bin/sh
+
+packages:
+  - name: curl
+  - name: tree
+  - name: htop
+
+env:
+  - key: APP_ENV
+    value: production
+  - key: APP_PORT
+    value: "8080"
+
+files:
+  - path: /etc/motd
+    content: "Welcome to this server.\nThis file is managed by confman: do not edit by hand."
+    mode: 644
+    owner: root
+  - path: /etc/confman-demo/app.conf
+    line: "max_connections=100"
+    mode: 640
+    owner: root:developers

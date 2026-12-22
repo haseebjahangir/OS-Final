@@ -1,0 +1,31 @@
+# remove_demo.yaml: undo most of configs/config.yaml with 'state: absent'.
+#
+# This shows the other half of configuration management: describing what
+# must NOT be on the machine. Running it is itself idempotent: the second
+# run reports everything as "already absent".
+#
+# Home folders of removed users are kept, and the 'developers' group stays.
+# demo/cleanup.sh removes those too and restores /etc/motd.
+# Usage: sudo ./confman.sh apply configs/remove_demo.yaml
+
+users:
+  - name: alice
+    state: absent
+  - name: bob
+    state: absent
+
+packages:
+  - name: tree
+    state: absent
+  - name: htop
+    state: absent
+
+env:
+  - key: APP_ENV
+    state: absent
+  - key: APP_PORT
+    state: absent
+
+files:
+  - path: /etc/confman-demo/app.conf
+    state: absent
